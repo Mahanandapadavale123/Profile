@@ -1,0 +1,281 @@
+.main-hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  min-height: calc(100vh - 80px);
+  gap: 40px;
+}
+
+.main_left {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main_right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Avatar Image & Glow effects */
+.img-glow-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main_img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  border: 4px solid var(--card-border);
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  z-index: 2;
+  transition: all 0.5s ease;
+  animation: morphAvatar 8s ease-in-out infinite;
+}
+
+.avatar-backdrop {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  filter: blur(15px);
+  z-index: 1;
+  opacity: 0.45;
+  transition: all 0.5s ease;
+  animation: morphAvatar 8s ease-in-out infinite;
+}
+
+.img-glow-wrapper:hover .main_img {
+  border-color: var(--primary-color);
+  box-shadow: 0 15px 35px var(--primary-glow);
+}
+
+.img-glow-wrapper:hover .avatar-backdrop {
+  opacity: 0.7;
+  filter: blur(22px);
+}
+
+@keyframes morphAvatar {
+  0% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  50% {
+    border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+  }
+  100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+}
+
+/* Typography */
+.it_is_me {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.names {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--text-color) 30%, var(--primary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+
+.i_am_a {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.typewriter {
+  color: var(--primary-color);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  position: relative;
+}
+
+.cursor-blink {
+  font-weight: 300;
+  animation: blink 0.7s infinite;
+  color: var(--primary-color);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Socials & Resume Container */
+.socials-container {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.socials-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  font-size: 1.4rem;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.social-btn:hover {
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -5px var(--primary-glow);
+}
+
+.linkedin-btn:hover {
+  background: #0077b5;
+  border-color: #0077b5;
+}
+
+.github-btn:hover {
+  background: #24292e;
+  border-color: #24292e;
+}
+
+/* Premium Resume Button */
+.resume-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px 32px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #0b0f19;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  border: none;
+  cursor: pointer;
+}
+
+.resume-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--transition-speed) ease;
+}
+
+.resume-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--primary-glow);
+  color: #ffffff;
+}
+
+.resume-button:hover::before {
+  opacity: 1;
+}
+
+.resume-button:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive CSS */
+@media screen and (max-width: 992px) {
+  .names {
+    font-size: 3rem;
+  }
+  .i_am_a {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .main-hero-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 40px 20px;
+    justify-content: center;
+    min-height: auto;
+  }
+
+  .main_left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .it_is_me {
+    font-size: 1.2rem;
+  }
+
+  .names {
+    font-size: 2.5rem;
+  }
+
+  .i_am_a {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+  }
+
+  .img-glow-wrapper {
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  .socials-container {
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors - Dark Theme (Default) */
+  --primary-color: #00d2ff;
+  --secondary-color: #00e5ff;
+  --accent-color: #7928ca;
+  --accent-glow: rgba(121, 40, 202, 0.15);
+  
+  --bg-color: #0b0f19;
+  --text-color: #f3f4f6;
+  --text-muted: #9ca3af;
+  
+  --card-bg: rgba(21, 29, 48, 0.45);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  
+  --primary-glow: rgba(0, 210, 255, 0.2);
+  --transition-speed: 0.4s;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+[data-theme="light"] {
+  /* Colors - Light Theme */
+  --primary-color: #0284c7;
+  --secondary-color: #06b6d4;
+  --accent-color: #4f46e5;
+  --accent-glow: rgba(79, 70, 229, 0.1);
+  
+  --bg-color: #f8fafc;
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  
+  --glass-bg: rgba(0, 0, 0, 0.01);
+  --glass-border: rgba(0, 0, 0, 0.04);
+  
+  --primary-glow: rgba(2, 132, 199, 0.15);
+}
+
+/* Base Reset & Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: 80px;
+  overflow-x: hidden;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Section Dividers & Headings */
+.section-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 8rem 0 3rem;
+}
+
+.section-divider .dot {
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 50%;
+  opacity: 0.6;
+  box-shadow: 0 0 8px var(--primary-color);
+}
+
+.section-divider .dot:nth-child(2) {
+  width: 10px;
+  height: 10px;
+  opacity: 0.9;
+}
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 1.5rem;
+  position: relative;
+}
+
+/* Cursor Glow Background Effect */
+.background-effect-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.cursor-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle,
+      rgba(0, 210, 255, 0.08) 0%,
+      rgba(121, 40, 202, 0.05) 50%,
+      transparent 80%);
+  border-radius: 50%;
+  filter: blur(50px);
+  will-change: transform;
+}
+
+.inner-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  box-shadow: 0 0 25px 5px var(--primary-color);
+  opacity: 0.5;
+  transition: background-color var(--transition-speed) ease;
+}
+
+[data-theme="light"] .cursor-glow {
+  background: radial-gradient(circle,
+      rgba(2, 132, 199, 0.06) 0%,
+      rgba(79, 70, 229, 0.03) 50%,
+      transparent 80%);
+}
+
+code {
+  font-family: 'Fira Code', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
