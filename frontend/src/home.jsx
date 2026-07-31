@@ -117,7 +117,7 @@ function Main() {
             </a>
           </div>
           <a 
-            href="https://drive.google.com/file/d/17WRODmquLS_yuTjCR2peEQMLdzXB4lhW/view?usp=sharing" 
+            href="https://drive.google.com/file/d/1U2bnd3aBGx2XNqUwlgIkUbF9T5rVQOJ9/view?usp=sharing" 
             target="_blank" 
             className="resume-button" 
             rel="noreferrer"
